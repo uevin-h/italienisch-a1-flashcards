@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Italienisch A1 – Karteikarten</title>
+<meta name="description" content="Karteikarten-App zum Lernen der wichtigsten italienischen A1-Vokabeln." />
+
+<!-- PWA / iOS Home-Screen -->
+<meta name="theme-color" content="#0d3b2e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Italiano A1" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <h1>🇮🇹 Italienisch A1</h1>
+  <button id="menuToggle" class="icon-button" aria-label="Filter & Einstellungen">⚙️</button>
+</header>
+
+<section id="settingsPanel" class="settings-panel hidden">
+  <div class="settings-block">
+    <h2>Kategorien</h2>
+    <div id="categoryList" class="chip-list"></div>
+    <div class="chip-actions">
+      <button id="selectAllCats" class="text-button">Alle</button>
+      <button id="selectNoneCats" class="text-button">Keine</button>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <h2>Modus</h2>
+    <div class="chip-list">
+      <button class="mode-chip active" data-mode="all">Alle Karten</button>
+      <button class="mode-chip" data-mode="practice">Nur zu übende</button>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <label class="switch-row">
+      <span>Zufällige Reihenfolge</span>
+      <input type="checkbox" id="shuffleToggle" />
+    </label>
+    <button id="resetProgress" class="text-button danger">Fortschritt zurücksetzen</button>
+  </div>
+</section>
+
+<main class="deck-view">
+  <div class="progress-row">
+    <span id="deckPosition">0 / 0</span>
+    <span id="deckCategory" class="deck-category-label"></span>
+  </div>
+  <div class="progress-bar-track">
+    <div id="progressBarFill" class="progress-bar-fill"></div>
+  </div>
+
+  <div id="cardStage" class="card-stage">
+    <div id="flashcard" class="flashcard">
+      <div class="flashcard-face flashcard-front">
+        <span id="cardCategoryTag" class="card-tag"></span>
+        <p id="cardFront" class="card-term"></p>
+        <p class="tap-hint">antippen zum Umdrehen</p>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <span id="cardCategoryTagBack" class="card-tag"></span>
+        <p id="cardBack" class="card-term"></p>
+        <p id="cardNote" class="card-note"></p>
+        <button id="conjugationButton" class="conj-button hidden">Konjugation anzeigen (Presente)</button>
+        <div id="conjugationTable" class="conj-table hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <p id="emptyState" class="empty-state hidden">Keine Karten in dieser Auswahl. Wähle mehr Kategorien oder wechsle den Modus.</p>
+
+  <div class="answer-buttons">
+    <button id="practiceButton" class="answer-button practice-btn">✗ Nochmal üben</button>
+    <button id="knownButton" class="answer-button known-btn">✓ Gewusst</button>
+  </div>
+
+  <div class="nav-row">
+    <button id="prevButton" class="nav-button" aria-label="Vorherige Karte">◀</button>
+    <button id="shuffleButton" class="nav-button" aria-label="Mischen">🔀</button>
+    <button id="nextButton" class="nav-button" aria-label="Nächste Karte">▶</button>
+  </div>
+</main>
+
+<script src="vocab.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
